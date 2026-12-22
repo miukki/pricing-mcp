@@ -5,6 +5,18 @@ An MCP server that answers electricity price questions from [prices.csv](prices.
 - Tools: `get_price`, `price_summary`
 - Resource: `pricing://regions`
 
+## Requirements: uv
+
+This project uses [uv](https://docs.astral.sh/uv/) to manage Python and dependencies. Dependencies are declared in `pyproject.toml` and pinned in `uv.lock`, and the Python version is set in `.python-version`.
+
+Install uv (macOS/Linux):
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Then, from the project folder, `uv run` creates the `.venv` and installs everything on first use, so there is no separate `pip install` step. To add a dependency, use `uv add <package>`.
+
 ## Run the server
 
 The server uses Streamable HTTP at `http://localhost:8000/mcp`. Start it and leave it running:
